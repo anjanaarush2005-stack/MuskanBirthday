@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Birthday Quest</title>
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --secondary: #ffb3c1;
+            --bg: #fff0f3;
+            --text: #590d22;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .quest-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .hidden { display: none; }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .option-btn {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 12px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .option-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        button.start-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3);
+        }
+
+        .fragment-counter {
+            font-size: 1rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-weight: bold;
+            background: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+
+        .reward-box {
+            background: #ffe5ec;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 2px dashed var(--primary);
+        }
+
+        video {
+            border-radius: 15px;
+            margin-top: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        #final-reveal { animation: fadeIn 2s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div class="fragment-counter">Fragments Unlocked: <span id="count">0</span>/3</div>
+
+    <div class="quest-container">
+        <div id="intro">
+            <h1>Ready for a Quest, Muskan? 🕵️‍♀️</h1>
+            <p>1st June ka gift aise hi nahi milega! Sahi options choose karo aur fragments collect karo.</p>
+            <button class="start-btn" onclick="nextStep('intro', 'q1')">Let's Play! 🚀</button>
+        </div>
+
+        <div id="q1" class="hidden">
+            <h3>Quest #1: Memory Lane</h3>
+            <p>Hamari sabse pehli mulaqat kahan hui thi?</p>
+            <div class="options-grid">
+                <button class="option-btn" onclick="checkChoice(1, true, 'q1', 'q2')">IDC Red Fort</button>
+                <button class="option-btn" onclick="checkChoice(1, false)">NSS Headquaters</button>
+                <button class="option-btn" onclick="checkChoice(1, false)">FIMT</button>
+                <button class="option-btn" onclick="checkChoice(1, false)">None</button>
+            </div>
+        </div>
+
+        <div id="q2" class="hidden">
+            <h3>Quest #2: Knowing Alert</h3>
+            <p>Ek special thing that you like about me?</p>
+            <div class="options-grid">
+                <button class="option-btn" onclick="checkChoice(2, true, 'q2', 'q3')">Nature</button>
+                <button class="option-btn" onclick="checkChoice(2, true, 'q2', 'q3')">Smile</button>
+                <button class="option-btn" onclick="checkChoice(2, true, 'q2', 'q3')">Understanding Nature</button>
+                <button class="option-btn" onclick="checkChoice(2, true, 'q2', 'q3')">All of the above</button>
+            </div>
+        </div>
+
+        <div id="q3" class="hidden">
+            <h3>Quest #3: Behavior Check</h3>
+            <p>Rate my behaviour according to you on a scale 1 to 10</p>
+            <div class="options-grid">
+                <button class="option-btn" onclick="checkChoice(3, true, 'q3', 'final-reveal')">5</button>
+                <button class="option-btn" onclick="checkChoice(3, true, 'q3', 'final-reveal')">7.8</button>
+                <button class="option-btn" onclick="checkChoice(3, true, 'q3', 'final-reveal')">9</button>
+                <button class="option-btn" onclick="checkChoice(3, true, 'q3', 'final-reveal')">10</button>
+            </div>
+        </div>
+
+        <div id="final-reveal" class="hidden">
+            <h1 style="color: var(--primary);">✨ Happy Birthday Muskan! ✨</h1>
+            <div class="reward-box">
+                <p>Muskan, seriously bolu toh you’re the bestest person I’ve met in my 20s. Aise time pe mile jab sabke groups ban chuke hote hain, still hum itne amazing friends ban gaye. 
+                I’m actually very happy ki main tujhe wo comfort de paya jahan tu bina soche kuch bhi share kar sakti hai—it makes me proud of myself! Apart from everything, just wanted to say thank you for coming into my life. You’re too genuine. I wish hamari dosti hamesha aise hi rahe! ❤️</p>
+            </div>
+            
+            <video width="100%" controls>
+                <source src="Birthday.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+
+    <script>
+        let fragments = 0;
+
+        function nextStep(current, next) {
+            document.getElementById(current).classList.add('hidden');
+            document.getElementById(next).classList.remove('hidden');
+        }
+
+        function checkChoice(qNum, isCorrect, currentDiv, nextDiv) {
+            if(isCorrect) {
+                fragments++;
+                document.getElementById('count').innerText = fragments;
+                if(qNum < 3) {
+                    alert("Correct! Fragment collected! 💎");
+                    nextStep(currentDiv, nextDiv);
+                } else {
+                    alert("All fragments collected! Here is your surprise... 🎁");
+                    nextStep(currentDiv, nextDiv);
+                }
+            } else {
+                alert("Galat jawab! Thoda yaad karo... 😂");
+            }
+        }
+    </script>
+</body>
+</html>
